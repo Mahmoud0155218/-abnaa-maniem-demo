@@ -1,11 +1,11 @@
 {
   "name": "abnaa-maniem-demo",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "أبناء منيعم — نسخة تجريبية",
   "scripts": {
-    "postinstall": "tar xzf app.tar.gz && cd abnaa-maniem-v5.3 && (npm ci --omit=dev || npm install --omit=dev)",
-    "start": "cd abnaa-maniem-v5.3 && node src/server.js"
+    "postinstall": "tar xzf app.tar.gz && cd \"$(ls -d abnaa-maniem-v*/ | head -1)\" && (npm ci --omit=dev || npm install --omit=dev)",
+    "start": "cd \"$(ls -d abnaa-maniem-v*/ | head -1)\" && node src/server.js"
   },
   "engines": {
     "node": ">=20"
