@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: abnaa-maniem-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: tar xzf app.tar.gz && cd abnaa-maniem-v4.5 && npm ci --omit=dev
+    startCommand: cd abnaa-maniem-v4.5 && node src/server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PATH
+        value: /manage-demo2026
+      - key: OWNER_PASSWORD
+        value: DemoShop#2026
+      - key: SESSION_HOURS
+        value: "12"
